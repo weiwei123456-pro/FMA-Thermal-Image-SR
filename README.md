@@ -136,8 +136,9 @@ which reads `last.pth` of the run (written at the end of every epoch) and produc
 result as an uninterrupted run. The configuration must be the one of the interrupted run;
 `--resume` refuses to continue otherwise.
 
-All models in the paper are trained at scale x4 with seed 88888 (seeds 66666 and 99999 are
-the additional seeds of the multi-seed analysis). Training runs 150 epochs in three stages
+Unless stated otherwise, the models in the paper are trained at scale x4 with seed 88888 (seeds
+66666 and 99999 are the additional seeds of the multi-seed analysis; Section S14 of the
+supplementary material also reports x8 and x16). Training runs 150 epochs in three stages
 (60 / 60 / 30). Outputs are written to `<log_dir>/fma_complete_seed<seed>_scale<scale>/`:
 
 | file | content |
@@ -293,11 +294,16 @@ differences between sensors and must be applied identically to all methods.
   `stage_loss_weights` in `src/trainer/stages.py` keeps it.
 - Two values in Section S1 of the supplementary material differ from this code, which produced
   all reported results. The effective stage-2 weight of the high-frequency loss is 5.33e-3 in
-  epoch 61 and 3.55e-3 from epoch 62 on (stated: 1.6e-2), and the cutoff of the low-frequency
+  epoch 61 and 3.55e-3 in epochs 62-120 (stated: 1.6e-2), and the cutoff of the low-frequency
   loss is 0.20 in stage 3 (stated: 0.15 throughout).
 - Mixup is applied to 30% of the training batches in all stages, except in the first three
   epochs of stage 2. The paper does not mention it; all models trained with this code for the
   paper were trained this way.
+- The training loss contains a small parameter penalty that the paper does not list:
+  0.001 * mean(max(|p| - 2, 0)) on the raw residual-scale parameters and
+  0.0001 * mean(max(|p| - 10, 0)) on the raw gate parameters (`gate_regularization_loss` in
+  `src/losses/complete_loss.py`). Gradients of the upsampling tail are also clamped to +-1
+  element-wise before the global norm clipping. Both were present in the training code of the paper.
 - At each stage switch the best-PSNR weights of the previous stage are loaded. They include
   the bypass ratio of the two post-processing modules, so the stage-1 value (0.5) holds for
   the whole run although the stage switch sets a new value first. All models in the paper
