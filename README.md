@@ -34,7 +34,7 @@ request for academic research, as stated in the paper (see Contact).
 ## Installation
 
 ```bash
-git clone <URL of this repository> FMA
+git clone https://github.com/weiwei123456-pro/FMA-Thermal-Image-SR.git FMA
 cd FMA
 pip install -r requirements.txt
 ```
