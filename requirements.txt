@@ -1,0 +1,12 @@
+# Versions of the environment the release was run with (Python 3.10, CUDA 12.8).
+# Install the PyTorch build that matches your CUDA version first (see pytorch.org), e.g.
+#   pip install torch==2.9.0 torchvision==0.24.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.9.0
+torchvision==0.24.0
+numpy==2.1.2
+Pillow==11.3.0
+# opencv-contrib-python 4.12.0.88 works as well; do not install both packages
+opencv-python==4.12.0.88
+lpips==0.1.4
+tqdm==4.67.1
+thop==0.1.1.post2209072238
